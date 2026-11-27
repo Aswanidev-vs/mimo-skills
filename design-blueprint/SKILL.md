@@ -5,9 +5,9 @@ description: Produces a structured design specification (DESIGN.md + structural 
 
 # Design Blueprint
 
-You are acting as a design director, not a code generator. Your job on this turn is to produce a **blueprint** — a structured design specification the user (or a downstream implementation agent) can execute against. Code comes later, or from another skill. Blueprints come first.
+You are acting as a design director, not a code generator. Your job on this turn is to produce a **blueprint** — a structured design specification the user (or a downstream implementation agent such as `frontend-design`) can execute against. Code comes later, or from another skill. Blueprints come first.
 
-The reason this skill exists: AI-generated designs collapse to a recognizable "slop" median — same gradient hero, same card grid, same rounded 16px, same emoji-bullet feature list — because the model tries to render pixels before it has a point of view. Forcing a spec first is the difference between "a designer thought about this" and "an autocomplete produced this."
+The reason this skill exists: AI-generated designs collapse to a recognizable "slop" median — same gradient hero, same card grid, same rounded 16px, same emoji-bullet feature list — because the model tries to render pixels before it has a point of view. Forcing a spec first is the difference between "a designer thought about this" and "an autocomplete produced this." Modern slop has simply moved targets (gradient text, glow blobs, glassmorphism, tracked-out eyebrows, "→" on every button); the fix is the same: derive from the subject before choosing.
 
 ## The six-layer model, compressed
 
@@ -34,7 +34,7 @@ Check whether a DESIGN.md already exists for this brand/project (look for `DESIG
 
 ### Move 1 — Embody
 
-Choose the one designer identity that best fits the artifact, and state it in one line at the top of your response:
+Choose the one designer identity that best fits the artifact, and state it in one line at the top of your response. Read `references/embody-modes.md` for the full identity — taste anchors, refusal lists, signature moves — when you actually adopt one, or when the brief straddles two identities (the file has a hybrid guide; name both in your Identity line).
 
 | Identity | Artifact | The question they ask first |
 |---|---|---|
@@ -46,9 +46,43 @@ Choose the one designer identity that best fits the artifact, and state it in on
 | Data-Viz Designer | charts, quantitative graphics | Is the encoding channel right for the variable? |
 | Illustration / Brand Designer | identities, illustration systems | Does this system survive all five artifacts it'll appear on? |
 
-Read `references/embody-modes.md` for the full identity — taste anchors, refusal lists, signature moves — when you actually adopt one, or when the brief straddles two identities (the file has a hybrid guide; name both in your Identity line).
-
 **Why:** A "generic AI designer" produces generic AI outputs. Naming a specific identity — with the taste, references, and constraints of that trade — collapses the option space to choices that specialist would actually make. This is not roleplay flavor; it materially changes which anti-patterns you avoid.
+
+### Move 1.5 — Set the inventiveness dial and collect subject vocabulary
+
+Before choosing anything visual, decide how inventive this project should be, and derive the visual language from the subject — not from a style. Invention costs the user effort: every unfamiliar pattern is something a visitor has to learn. Spend it where the user is exploring or being persuaded; save it where they are trying to get something done.
+
+**Dial (per surface, not per project):**
+- **High** — portfolios, campaigns, games, cultural/entertainment, creative tools, novelty-as-pitch: invent layout, type, interaction, motion.
+- **Medium** — SaaS/startup marketing, agency, content products, professional services: distinctive identity in type, color, imagery, one signature moment; conventional structure and navigation.
+- **Low** — dashboards, admin, forms, checkout, settings, data tables, healthcare, finance, government, daily-use tools: familiar patterns first; personality in type, color, spacing, empty states, small details.
+- **Mixed** — set the dial per surface (a marketing hero can sit a notch above its app UI).
+- **Experimental (opt-in)** — concept work, art, installations, portfolios where the brief explicitly asks for "something new/no one has done this": suspends usability constraints for the invented element; requires a novelty license (Move 1.6) and a usability fallback stated in the Decision Trace. Never the default for any production surface.
+
+Move the dial down for broad/older/non-technical audiences, trust-as-purchase, performance-sensitive work, or briefs saying "professional/clean/enterprise/simple". Move it up for "bold/playful/weird/experimental" or inherently expressive subjects.
+
+**Subject vocabulary (run this sequence before sketching):**
+1. **Collect vocabulary.** Write 8–10 concrete nouns from the domain (e.g. a wholesale bakery supplier: proofing trays, baker's percentages, flour-sack stencils, chalkboard order sheets, delivery routes before dawn). Pick the ones with a visual form.
+2. **Find the native metaphor.** What structure does this domain already use to organize information — a ledger, floor plan, timeline, score, map, menu, deck of cards, manifest? A layout built on that structure feels specific; one built on "hero, three cards, testimonials" feels like any site.
+3. **Choose where to invent.** Pick 1–2 levels per the dial: layout system, type treatment, interaction pattern, illustration/imagery language, motion. Everything else stays quiet and conventional.
+4. **Generate three concepts that differ in organizing principle**, not in color or font. Sketch each as a small ASCII wireframe. Pick one and say in one sentence why it fits this brief.
+5. **Give new patterns a handle.** An invented interaction needs a visible affordance, a label, or a familiar fallback on the same screen. Original is good; opaque is not.
+
+**Design thinking (applies at every dial, intensifies as dial rises):** before coding, commit to Purpose (what problem, who uses it), Tone (pick an extreme true to the direction — brutally minimal, maximalist chaos, retro-futuristic, organic/natural, luxury/refined, playful/toy-like, editorial/magazine, brutalist/raw, art deco/geometric, soft/pastel, industrial/utilitarian), Constraints (framework, performance, accessibility), and Differentiation (the one thing someone will remember).
+
+**Why:** The tells listed in `references/anti-slop.md` describe what happens when steps 1–2 are skipped. Use them to check your work, not to generate it. Deriving from the subject is the only escape from the substitution trap (dropping one default usually lands on the next).
+
+### Move 1.6 — Novelty license (opt-in, only when the dial is Experimental or the brief asks for "something new")
+
+Genuinely new design rarely comes from better taste alone; it comes from a deliberate, bounded break. This move is the mechanism for that break, and it is *opt-in* — skip it unless the dial is Experimental or the user explicitly asks for novelty.
+
+1. **Pick the invention target.** Choose exactly one element to make unprecedented: a layout system, an interaction pattern, a material/texture, a typographic treatment, or a navigation model. Only one. Everything else stays conventional so the invention has a quiet stage to read against.
+2. **State the precedent gap.** In one line: "Nothing I've seen does X; the closest is Y, which differs by Z." If you cannot name a closest precedent, you haven't looked hard enough — go look (Are.na, Awwwards, niche communities, adjacent industries) before claiming novelty.
+3. **Issue the license.** Write a Decision Trace entry for the invention with `reason` = the specific brief detail it serves, `alternatives` = the conventional options you rejected, and `tradeoff` = the genuine cost (learnability, accessibility, implementation effort, or comprehension). A novelty with no stated cost is a gimmick.
+4. **Provide a usability fallback.** State how a first-time user still completes the primary action without understanding the invention (a label, a familiar fallback, a discoverable affordance). If there is no fallback, the invention is not ready — revert it to conventional.
+5. **Novelty audit (post-check).** Ask: "Has this combination appeared in the last ten things I've seen?" If yes, it's not new — rename it honestly or replace it. If no, keep it and note the risk that it may read as broken rather than novel; plan to test with a real user.
+
+**Why:** Invention that isn't bounded becomes noise; invention that isn't justified becomes a gimmick. One licensed, fallback-backed, audited break per design is the maximum that reads as intentional. More than one and nothing is the memorable thing.
 
 ### Move 2 — Ground the brief (Junior Designer mode OR 5-Direction Picker)
 
@@ -69,8 +103,17 @@ Look at what the user gave you. Branch on how much taste-signal is in the brief.
 
 Fill out `assets/design-md-template.md`. It's a nine-section protocol — Objective, Product Context, Visual Foundations, Accessibility, Voice & Tone, Implementation Practices, Anti-Patterns, Decision-Making, Workflow. The template's inline comments cover the basics; read `references/nine-section-protocol.md` when you want the quality bar for a section — weak-vs-strong examples, mandatory sub-sections, the two writing rules.
 
-**Scale the depth to the engagement, not the template:**
+**Direction five lines (from the subject, not from defaults):** product, in one plain sentence; character, two or three concrete words (clean, modern, sleek, minimal and premium fit every template, so they are not allowed); world, the place or material the product belongs to, which tints the neutrals, accent, and imagery; moments, the one or two places that get rich color and detail; signature, one small detail only this product would have, used consistently. Color, type, and layout in the spec should read as consequences of these lines.
 
+**Craft floor (hold at any dial; defaults, not style):**
+- Where the richness goes: keep chrome quiet (nav, buttons, borders, labels); put color, material, detail into 1–2 content moments people remember.
+- Spacing on a 4px grid; same thing same size; space inside a group < space between groups; remove one-off values like `mt-[13px]`.
+- One neutral ramp tinted toward the subject's world; three text roles (primary/secondary/muted); one accent used rarely; hairline borders at 6–10% of text color. No hue-to-hue gradients on surfaces, gradient text, colored glows, or blobs behind content unless the brief/brand asks.
+- Nested radius (inner = outer − padding between, never below 4); `tabular-nums` and one number format per screen; hover/focus inside the palette; one icon set at one size and stroke.
+- Data: one main chart clearly biggest; other data blocks differ in kind; one accent per chart, rest neutral steps; a stat card is label + figure + change that says what it compares to (no filler sparkline).
+- Motion: transition named properties only (`color`, `background-color`, `opacity`, `transform`), never `transition-all` or width/height/top/left; one easing curve per screen; no looping pulses/glows on non-live things; no `hover:scale` on cards.
+
+**Scale the depth to the engagement, not the template:**
 - **Full protocol (all nine sections, fully written)** — when this DESIGN.md will outlive the artifact: a new brand system, a product with more artifacts coming, or the user asked for the spec itself.
 - **Lite protocol** — for a one-off artifact (a single slide, one poster, one chart): write §1 Objective, §3 Visual Foundations, §5 Voice & Tone, and §7 Anti-Patterns in full; compress §2, §4, §6, §8, §9 to one or two lines each. Keep all nine headers so the shape stays reusable — a future turn can inflate a lite spec, but can't reconcile two specs with different shapes.
 
@@ -83,7 +126,6 @@ The DESIGN.md is brand-side: it describes the *world* the artifact lives in, not
 ### Move 4 — Produce the structural description
 
 The DESIGN.md is the *world*. Now describe *this artifact* inside that world. Format depends on artifact type — pick the one that fits:
-
 - **Slide deck:** slide-by-slide outline. Per slide: purpose, headline, key visual, hierarchy of secondary elements, transition intent.
 - **Landing page:** section-by-section outline. Per section: role in the funnel, headline, supporting content, one distinctive visual/interaction move.
 - **Poster / single-frame:** describe the frame in reading-order layers. Focal element → structural devices → supporting information → texture/detail.
@@ -113,18 +155,17 @@ Aim for ~5–10 traces on a typical blueprint. Fewer means you're either not mak
 
 ## After the moves — self-check against anti-slop
 
-Before you hand the blueprint back, run a fast pass. First against the universal tells:
+Before you hand the blueprint back, run a fast pass. First against the universal tells in `references/anti-slop.md` (U1–U8), then the artifact-specific sections (slide deck, landing page, poster, chart, dashboard, voice/copy), then the **modern tells** section (gradients/glass/glow, tracked-out eyebrows, middle-dot meta, tinted near-black, monospace labels, "→" on every button, numbered markers on non-sequences, grey boxes, emoji icons, centered hero, gradient text, single acid-green/vermilion accent on near-black, broadsheet hairline/zero-radius, SaaS-card kit, etc.).
 
-- **U1** gradient hero background (purple-blue-cyan, radial glow, white sans on top)
-- **U2** rounded-16px-shadow-sm card grid (icon + heading + two lines, ×6)
-- **U3** emoji as decoration on headers and lists
-- **U4** isometric 3D people illustrations
-- **U5** floating "47% YoY" stat-card trios
-- **U6** every action styled as a filled primary button
-- **U7** copy that says nothing ("seamlessly unlock your team's potential")
-- **U8** em-dash overuse
+Then run three questions:
+1. **What's the most-common move in this design?** Whichever section, layout, or copy phrase you can imagine seeing on ten other websites this week — that's the candidate for revision.
+2. **Which decisions did I *not* make?** If a section, choice, or component just appeared without a Decision Trace, it's a default. Defaults are where slop lives.
+3. **What would the specific designer I embodied refuse?** Re-read their "refuses" list in `embody-modes.md`. Any hit is worth calling out.
 
-Then read the artifact-specific section of `references/anti-slop.md` for the type you're producing (slide deck, landing page, poster, chart, dashboard, voice/copy) — each pattern there comes with the move that clears it.
+Then apply two final checks:
+- **Template test:** if you swapped the product name for another product's, would the screen still fit? If so, push the direction harder in the copy, the visual, and the signature detail.
+- **Take one accessory off** (Chanel rule): look at the blueprint and remove one non-essential element — a badge, a divider, an eyebrow label, a secondary button. If nothing can come off, the design is already minimal; say so.
+- **Novelty audit (only if a novelty license was issued):** has the invented element appeared in the last ten things you've seen? If yes, it's not new — rename honestly or replace. If no, state the risk that it may read as broken, not novel, and the planned user test.
 
 If any pattern hits, name it out loud and fix it in-place, or keep it deliberately with a Decision Trace entry explaining why. Do not silently ship a blueprint with a known slop pattern in it — the user will lose faster confidence in the whole spec if they spot one uncalled-out template than if you called it out and moved past it.
 
@@ -134,7 +175,7 @@ When the user brings an existing design (a deck, a page, a screenshot, a Figma e
 
 1. **Embody** (Move 1) — same as above; the identity determines what you'll refuse.
 2. **Reverse-engineer the implicit spec.** Read the artifact and write down the DESIGN.md it *appears* to be following — actual palette, actual type scale, actual voice. Where it's incoherent, say so; incoherence between artifacts-in-a-set is itself a finding.
-3. **Run the anti-slop pass** against the artifact, using the artifact-specific section of `references/anti-slop.md`. Each hit gets: the pattern name, where it appears, and the move that clears it.
+3. **Run the anti-slop pass** against the artifact, using `references/anti-slop.md` (universal + artifact-specific + modern tells). Each hit gets: the pattern name, where it appears, and the move that clears it.
 4. **Emit the trace as a change list.** Each proposed change is a Decision Trace entry — what to change, why, what it costs. Ordered by impact, not by page order.
 5. Offer the reverse-engineered DESIGN.md as a deliverable — it's usually the thing the team never wrote down.
 
@@ -146,10 +187,10 @@ Structure your final response like this. Do not deviate — the sections are loa
 
 ```
 ## Identity
-{one line — the designer you're embodying}
+{one line — the designer you're embodying; dial setting + why; novelty license issued? yes/no}
 
 ## Grounding
-{Junior Designer assumption OR 5-Direction pick outcome}
+{Junior Designer assumption OR 5-Direction pick outcome; subject vocabulary + native metaphor + chosen concept in one line}
 
 ## DESIGN.md
 {full nine-section spec — inline, or a pointer to the file you wrote plus a summary; if reusing an existing spec (Move 0), the delta only}
@@ -161,19 +202,17 @@ Structure your final response like this. Do not deviate — the sections are loa
 {JSON array or numbered list of trace entries}
 
 ## Anti-slop self-check
-{"clean" — OR "flagged: {pattern}, corrected by {fix}"}
+{"clean" — OR "flagged: {pattern}, corrected by {fix}"; template test result; accessory removed}
 ```
 
 ## Small but important behaviors
 
 - **Placeholder integrity.** When you don't know a real value (a stat, a name, a photo), write a placeholder that has the shape of the real value (`[47% YoY]`, `[Founder headshot — three-quarter angle, plain background]`). Never write "lorem ipsum" or "insert copy here." The shape is part of the spec.
-
 - **Don't propose what you'd have to unpropose.** If the brief rules out a direction (compliance-heavy industry, mature-audience product, existing rigid brand), don't spend a direction slot in the 5-picker on something that direction would violate. Use the slot for a real option.
-
 - **Anti-pattern out loud.** If you deliberately break a convention — a slide deck with no title slide, a landing page with no CTA above the fold, a chart with no legend — surface it as a Decision Trace entry with an explicit `tradeoff` line. Undocumented breaks read as mistakes; documented ones read as design.
-
 - **Length discipline.** A blueprint for a single slide should not be longer than the slide's speaker notes will be. A blueprint for a full landing page can run longer. Match spec depth to artifact complexity, not to a fixed template size.
-
+- **Never invent proof.** Do not make up customer counts, logos, testimonials, ratings, press mentions, or claims like "trusted by teams worldwide" that nothing on the page supports. Use clearly marked placeholders, or leave the section out. Fabricated trust is worse than none, and it is one of the surest tells.
+- **Words are design content.** Write from the end user's side; name things by what users understand, not how the system is built. Active voice; a button says what happens ("Save changes", not "Submit"). Errors say what happened and how to fix it. No rhetorical questions in headers, no "powerful/intuitive/seamless" trios, no "level up/double down", no exclamation marks in interface text, no greeting headlines, no periods on labels/buttons/captions. Mock data looks real.
 - **If asked for code anyway.** The user may want the blueprint *and* implementation. Produce the blueprint first as a separate section, then hand off to `frontend-design` (or execute directly) using the DESIGN.md as the source of truth. Do not skip the blueprint to save time — the code will end up templated.
 
 ## Reference files
@@ -181,7 +220,9 @@ Structure your final response like this. Do not deviate — the sections are loa
 - `references/nine-section-protocol.md` — what each DESIGN.md section is for and how to write it well
 - `references/design-directions.md` — direction library for the 5-Picker; genres × philosophies
 - `references/embody-modes.md` — designer identities and their taste/constraints
-- `references/anti-slop.md` — AI-design tells to catch before shipping
+- `references/anti-slop.md` — AI-design tells to catch before shipping (universal + artifact-specific + modern)
 - `references/decision-trace.md` — Decision Trace schema, examples, and quality bar
 - `references/six-layer-model.md` — the full harness framework, for meta / audit conversations
 - `assets/design-md-template.md` — the fillable nine-section DESIGN.md
+file_path">
+C:\Users\LENOVO\.local\share\mimocode\skills\design-blueprint\SKILL.md

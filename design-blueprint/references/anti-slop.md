@@ -188,7 +188,55 @@ Structure: **the pattern** → **why it reads as slop** → **the move that clea
 
 ---
 
-## How to run the anti-slop pass
+---
+
+## Modern tells (2025) — the defaults AI design now clusters around
+
+These are the current median moves. Each is legitimate for some briefs, but they appear regardless of subject, which is what makes them tells. Escaping one usually lands on the next (the substitution trap) — the fix is to go back to subject vocabulary, not pick the nearest alternative.
+
+### M1. Warm cream + high-contrast serif + terracotta/clay accent
+**Pattern.** Near-#F4F1EA background, a high-contrast serif display, terracotta/clay accent near #D97757 (also Claude's own interface accent — a tell on someone else's brief).
+**Clears.** Derive the neutral tint and accent from the subject's world; if cream+serif+clay is truly right, it must trace to a specific brief detail.
+
+### M2. Near-black + single acid-green/vermilion/electric-blue accent
+**Pattern.** Dark background, one saturated accent, otherwise monochrome.
+**Clears.** Only when the subject genuinely calls for it (a terminal, a game, a night-mode tool). Otherwise it's the dark-mode default.
+
+### M3. Broadsheet layout
+**Pattern.** Hairline rules, zero border radius, dense newspaper columns.
+**Clears.** Use when the content is genuinely editorial/long-form; otherwise it's a style costume.
+
+### M4. The SaaS-card kit
+**Pattern.** Content chopped into identical rounded cards, one radius everywhere, the same soft grey shadow; gradient washes, glow blobs, or glassmorphism as decoration.
+**Clears.** Try inline typographic rhythm, asymmetric 2D grid, or bordered 0px-radius cells. If cards are used, break at least one default rule.
+
+### M5. The centered hero
+**Pattern.** Headline, one-line subhead, two pill buttons, faint microcopy beneath, then a logo strip.
+**Clears.** Open with the most characteristic thing in the subject's world in the form that suits it (headline, image, animation, live demo, interactive moment).
+
+### M6. Headline tricks
+**Pattern.** One word in a different color/italic/bold; second half of headline dimmed; gradient-filled text.
+**Clears.** Treat headline type as an active part of the design (weight, width, optical size, spacing, case, scale) — but choose deliberately, not as a default trick.
+
+### M7. Template chrome
+**Pattern.** Tracked-out all-caps eyebrow labels above headings; middle-dot meta strings ("A · B · C"); "WORD — fragment" labels; tinted near-black (#0B0B0B, #111) standing in for black; a monospace face for small labels; a "→" on every link and button; numbered markers on content that is not a sequence.
+**Clears.** Remove unless the label encodes real information. Mono is for figures, code, and aligned meta — not decorative small labels.
+
+### M8. Emoji as icons / grey boxes as imagery
+**Pattern.** Emoji standing in for icons; grey boxes standing in for imagery.
+**Clears.** Use one icon set at one stroke weight; build imagery in SVG/CSS specific to the subject, or real assets. No empty slots in finished pages.
+
+### M9. Single-word color accents and glows
+**Pattern.** Gradient text, colored glows, blobs behind content, glassmorphism panels.
+**Clears.** Atmosphere techniques only when the chosen direction calls for them. As decoration, they stay out.
+
+### M10. Overspent invention on low-dial surfaces
+**Pattern.** Unusual navigation, scroll-jacking, heavy motion on dashboards/forms/checkout.
+**Clears.** Pull invention back from parts where a first-time visitor must complete a primary action without learning anything new.
+
+---
+
+## How to run the anti-slop pass (updated)
 
 Fast pass. 60 seconds. Ask three questions of the blueprint you just wrote:
 
@@ -196,4 +244,8 @@ Fast pass. 60 seconds. Ask three questions of the blueprint you just wrote:
 2. **Which decisions did I *not* make?** If a section, choice, or component just appeared without a Decision Trace, it's a default. Defaults are where slop lives.
 3. **What would the specific designer I embodied refuse?** Re-read their "refuses" list in `embody-modes.md`. Any hit is worth calling out.
 
+Then apply: **template test** (would swapping the product name still fit? if yes, push harder) and **take one accessory off** (remove one non-essential element; if nothing can come off, say so).
+
 If a hit is found, don't hide it. Either fix in place, or note it as a deliberate trade-off in the Decision Trace with the reason. Both are fine. Silent slop is not.
+file_path">
+C:\Users\LENOVO\.local\share\mimocode\skills\design-blueprint\references\anti-slop.md

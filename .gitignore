@@ -1,2 +1,4 @@
 .kilo/
 .mimocode/
+# Environment / secrets
+.env
