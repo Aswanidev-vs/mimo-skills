@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Docs"
+  short_description: "Maintain docs/ (PRD, timeline, ARCHITECTURE, DECISIONS, CHANGELOG) with fixed update rules"
+  default_prompt: "Set up project documentation: create docs/PRD.md from the project basics before any code, then maintain docs/timeline.md and docs/DECISIONS.md per the project-docs skill."
