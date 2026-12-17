@@ -1,0 +1,3 @@
+interface:
+  display_name: "Commit Message"
+  short_description: "Generate a Conventional Commits message from recent git context"
