@@ -1,0 +1,3 @@
+interface:
+  display_name: "Commit Message & PR"
+  short_description: "Draft a Conventional Commits message and PR title/description from git context"
